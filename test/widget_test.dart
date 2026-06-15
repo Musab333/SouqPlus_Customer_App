@@ -7,13 +7,17 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:souqplus_customer_app/core/Cache/cache_helper.dart';
 
-import 'package:souqplus_customer_app/main.dart';
+import 'package:souqplus_customer_app/souqplus_app.dart';
 
 void main() {
   testWidgets('Counter increments smoke test', (WidgetTester tester) async {
     // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+    final bool onBoarding =
+        CacheHelper.sharedPreferences.getBool('onboarding') ?? false;
+
+    await tester.pumpWidget(SouqPlusApp(onBoarding: onBoarding));
 
     // Verify that our counter starts at 0.
     expect(find.text('0'), findsOneWidget);
