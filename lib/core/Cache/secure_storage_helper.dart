@@ -4,7 +4,6 @@ class SecureStorageHelper {
   SecureStorageHelper._();
 
   static const FlutterSecureStorage _storage = FlutterSecureStorage();
-
   static Future<void> write({
     required String key,
     required String value,

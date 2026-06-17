@@ -2,205 +2,136 @@ import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 
 class SQLiteDatabase {
-  // ─── Singleton ────────────────────────────────────────────────
+  // Singleton instance
   static Database? _databaseInstance;
 
   Future<Database?> get database async {
+    // If the database already exists, return it; otherwise, initialize it
     if (_databaseInstance == null) {
-      _databaseInstance = await _initialDB();
+      return _databaseInstance = await initialDB();
     }
+    // Return the existing database instance
     return _databaseInstance;
   }
 
-  // ─── Initialize ───────────────────────────────────────────────
-  Future<Database> _initialDB() async {
-    final String databasePath = await getDatabasesPath();
-    final String path = join(databasePath, 'mabieat_app.db');
-
-    return await openDatabase(
+  // Initialize the database
+  initialDB() async {
+    // Get the default database path and create the full path for our database
+    String databasepath = await getDatabasesPath();
+    // Join the database path with the database name to create the full path
+    String path = join(databasepath, "DatabaseName.db");
+    Database database = await openDatabase(
       path,
-      version: 2,
       onCreate: _onCreate,
+      version: 1,
       onUpgrade: _onUpgrade,
-      // Enable foreign key support for CASCADE deletes
-      onOpen: (db) async => await db.execute('PRAGMA foreign_keys = ON'),
     );
+    return database;
   }
 
-  // ─── Create Tables ────────────────────────────────────────────
-  Future<void> _onCreate(Database db, int version) async {
-    // Sales table: stores payment info and date
+  // This method is called when the database is created for the first time
+  _onCreate(Database db, int version) async {
+    // Create the table 1
     await db.execute('''
-      CREATE TABLE IF NOT EXISTS sales (
-        id               INTEGER PRIMARY KEY AUTOINCREMENT,
-        payment_method   TEXT    NOT NULL,
-        cash_amount      REAL,
-        transaction_number TEXT,
-        sale_date        TEXT    NOT NULL,
-        created_at       TEXT    NOT NULL
+      CREATE TABLE tableName1 (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        content TEXT NOT NULL,
+        isUserMessage INTEGER NOT NULL,
+        timestamp TEXT NOT NULL
       )
     ''');
-
-    // Sale products table: stores individual items per sale
+    // Create the table 2 if needed
     await db.execute('''
-      CREATE TABLE IF NOT EXISTS sale_products (
-        id           INTEGER PRIMARY KEY AUTOINCREMENT,
-        sale_id      INTEGER NOT NULL,
-        product_name TEXT    NOT NULL,
-        quantity     REAL    NOT NULL,
-        price        REAL    NOT NULL,
-        notes        TEXT,
-        FOREIGN KEY (sale_id) REFERENCES sales(id) ON DELETE CASCADE
+      CREATE TABLE tableName2 (
+        "id" INTEGER PRIMARY KEY AUTOINCREMENT,
+        "content" TEXT NOT NULL,
+        "isUserMessage" INTEGER NOT NULL,
+        "timestamp" TEXT NOT NULL
       )
     ''');
-
-    print('✅ Database created: sales and sale_products tables ready.');
-  }
-
-  // ─── Sales CRUD ───────────────────────────────────────────────
-
-  /// Insert a new sale and return its generated ID
-  Future<int> insertSale(Map<String, dynamic> saleData) async {
-    final Database? db = await database;
-    return await db!.insert('sales', saleData);
-  }
-
-  /// Insert a product linked to a sale
-  Future<int> insertProduct(Map<String, dynamic> productData) async {
-    final Database? db = await database;
-    return await db!.insert('sale_products', productData);
-  }
-
-  /// Get all sales ordered by date descending
-  Future<List<Map<String, dynamic>>> getAllSales() async {
-    final Database? db = await database;
-    return await db!.query('sales', orderBy: 'sale_date DESC, id DESC');
-  }
-
-  /// Get all products belonging to a specific sale
-  Future<List<Map<String, dynamic>>> getProductsBySaleId(int saleId) async {
-    final Database? db = await database;
-    return await db!.query(
-      'sale_products',
-      where: 'sale_id = ?',
-      whereArgs: [saleId],
-    );
-  }
-
-  /// Get all sales for a given date string (format: yyyy-MM-dd)
-  Future<List<Map<String, dynamic>>> getSalesByDate(String date) async {
-    final Database? db = await database;
-    return await db!.query(
-      'sales',
-      where: 'sale_date = ?',
-      whereArgs: [date],
-      orderBy: 'id DESC',
-    );
-  }
-
-  /// Get all sales for a payment method (`cash` or `electronic`)
-  Future<List<Map<String, dynamic>>> getSalesByPaymentMethod(
-    String paymentMethod,
-  ) async {
-    final Database? db = await database;
-    return await db!.query(
-      'sales',
-      where: 'payment_method = ?',
-      whereArgs: [paymentMethod],
-      orderBy: 'sale_date DESC, id DESC',
-    );
-  }
-
-  /// Delete a sale; cascade removes its products automatically
-  Future<int> deleteSale(int id) async {
-    final Database? db = await database;
-    return await db!.delete('sales', where: 'id = ?', whereArgs: [id]);
-  }
-
-  /// Update a sale record by id
-  Future<int> updateSale(int id, Map<String, dynamic> data) async {
-    final Database? db = await database;
-    return await db!.update('sales', data, where: 'id = ?', whereArgs: [id]);
-  }
-
-  // ─── Generic helpers (kept from original) ────────────────────
-
-  Future<List<Map>> readData(String sql) async {
-    final Database? mydb = await database;
-    return await mydb!.rawQuery(sql);
-  }
-
-  Future<int> insertData(String sql) async {
-    final Database? mydb = await database;
-    return await mydb!.rawInsert(sql);
-  }
-
-  Future<int> updateData(String sql) async {
-    final Database? mydb = await database;
-    return await mydb!.rawUpdate(sql);
-  }
-
-  Future<int> deleteData(String sql) async {
-    final Database? mydb = await database;
-    return await mydb!.rawDelete(sql);
-  }
-
-  Future<List<Map>> read(String tableName) async {
-    final Database? mydb = await database;
-    return await mydb!.query(tableName);
-  }
-
-  Future<int> insert(String tableName, Map<String, dynamic> data) async {
-    final Database? mydb = await database;
-    return await mydb!.insert(tableName, data);
-  }
-
-  Future<int> update(
-    String tableName,
-    Map<String, dynamic> data,
-    String? where,
-  ) async {
-    final Database? mydb = await database;
-    return await mydb!.update(tableName, data, where: where);
-  }
-
-  Future<int> delete(String tableName, String? where) async {
-    final Database? mydb = await database;
-    return await mydb!.delete(tableName, where: where);
-  }
-
-  // ─── Upgrade ──────────────────────────────────────────────────
-  Future<void> _onUpgrade(Database db, int oldVersion, int newVersion) async {
-    if (oldVersion < 2) {
-      // Drop old placeholder tables from template
-      await db.execute('DROP TABLE IF EXISTS tableName1');
-      await db.execute('DROP TABLE IF EXISTS tableName2');
-      await db.execute('DROP TABLE IF EXISTS tableName3');
-
-      // Create real application tables
-      await db.execute('''
-        CREATE TABLE IF NOT EXISTS sales (
-          id               INTEGER PRIMARY KEY AUTOINCREMENT,
-          payment_method   TEXT    NOT NULL,
-          cash_amount      REAL,
-          transaction_number TEXT,
-          sale_date        TEXT    NOT NULL,
-          created_at       TEXT    NOT NULL
+    // Use the execute method to create another table if needed
+    // Alternatively, you can use a batch to execute multiple SQL statements together
+    Batch batch = db.batch();
+    batch.execute('''
+        CREATE TABLE tableName3 (
+          "id" INTEGER PRIMARY KEY AUTOINCREMENT,
+          "content" TEXT NOT NULL,
+          "isUserMessage" INTEGER NOT NULL,
+          "timestamp" TEXT NOT NULL
         )
       ''');
+    await batch.commit();
 
-      await db.execute('''
-        CREATE TABLE IF NOT EXISTS sale_products (
-          id           INTEGER PRIMARY KEY AUTOINCREMENT,
-          sale_id      INTEGER NOT NULL,
-          product_name TEXT    NOT NULL,
-          quantity     REAL    NOT NULL,
-          price        REAL    NOT NULL,
-          notes        TEXT,
-          FOREIGN KEY (sale_id) REFERENCES sales(id) ON DELETE CASCADE
-        )
-      ''');
+    print("Database and messages table created successfully");
+  }
+
+  // Select data from the database using a raw SQL query
+  readData(String sql) async {
+    Database? mydb = await database;
+    List<Map> response = await mydb!.rawQuery(sql);
+    return response;
+  }
+
+  // Insert data into the database using a raw SQL query
+  insertData(String sql) async {
+    Database? mydb = await database;
+    int response = await mydb!.rawInsert(sql);
+    return response;
+  }
+
+  // Update data in the database using a raw SQL query
+  updateData(String sql) async {
+    Database? mydb = await database;
+    int response = await mydb!.rawUpdate(sql);
+    return response;
+  }
+
+  // Delete data from the database using a raw SQL query
+  deleteData(String sql) async {
+    Database? mydb = await database;
+    int response = await mydb!.rawDelete(sql);
+    return response;
+  }
+
+  // Alternatively, you can use the built-in methods for CRUD operations instead of raw SQL queries
+  // Select data from the database using the query method
+  read(String tableName) async {
+    Database? mydb = await database;
+    List<Map> response = await mydb!.query(tableName);
+    return response;
+  }
+
+  // Insert data into the database using the insert method
+  insert(String tableName, Map<String, dynamic> data) async {
+    Database? mydb = await database;
+    int response = await mydb!.insert(tableName, data);
+    return response;
+  }
+
+  // Update data in the database using the update method
+  update(String tableName, Map<String, dynamic> data, String? where) async {
+    Database? mydb = await database;
+    int response = await mydb!.update(tableName, data, where: where);
+    return response;
+  }
+
+  // Delete data from the database using the delete method
+  delete(String tableName, String? where) async {
+    Database? mydb = await database;
+    int response = await mydb!.delete(tableName, where: where);
+    return response;
+  }
+  // You can also add methods for more complex queries, transactions, or batch operations as needed
+
+  // This method is called when the database needs to be upgraded
+  _onUpgrade(Database db, int oldVersion, int newVersion) async {
+    // Handle database upgrades if needed
+    if (oldVersion < newVersion) {
+      // For example, you can add new tables or columns here
+      // await db.execute('ALTER TABLE messages ADD COLUMN new_column TEXT');
     }
-    print('🔄 Database upgraded: v$oldVersion → v$newVersion');
+    // Execute can changes based on version numbers
+    //await db.execute("ALTER TABLE tableName1 ADD COLUMN new_column TEXT");
+    print("Database upgraded from version $oldVersion to $newVersion");
   }
 }

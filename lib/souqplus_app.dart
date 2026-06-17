@@ -21,8 +21,8 @@ class SouqPlusApp extends StatelessWidget {
         useMaterial3: true,
         fontFamily: 'Cairo',
       ),
-      home: onBoarding ? const LoginScreen() : const OnBoardingScreen(),
-      //home: const SouqPlusApp(),
+      //home: onBoarding ? const LoginScreen() : const OnBoardingScreen(),
+      home: OnBoardingScreen(),
     );
   }
 }

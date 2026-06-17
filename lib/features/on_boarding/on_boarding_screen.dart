@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:souqplus_customer_app/core/Cache/cache_helper.dart';
-import 'package:souqplus_customer_app/core/routing/routes.dart';
+import 'package:souqplus_customer_app/core/routing/routes_app.dart';
 import 'package:souqplus_customer_app/core/themes/color_manager.dart';
 import 'package:souqplus_customer_app/features/on_boarding/item_build_onboarding.dart';
 import 'package:souqplus_customer_app/features/on_boarding/onboarding_data.dart';
@@ -241,7 +241,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
     CacheHelper.saveData(key: 'onboarding', value: true).then(
       (value) => {
         if (value)
-          {Navigator.pushReplacementNamed(context, RoutesApp.homeScreen)},
+          {Navigator.pushReplacementNamed(context, NamedRoutesApp.homeScreen)},
       },
     );
   }
