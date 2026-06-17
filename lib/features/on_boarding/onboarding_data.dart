@@ -13,20 +13,26 @@ class OnBoardingData {
 const List<OnBoardingData> onBoardingDataList = [
   OnBoardingData(
     image: 'assets/images/on_boarding_1.png',
-    titleDecription: 'تحكم كامل في حساباتك',
+    titleDecription: '🛍️ تسوق بسهولة من مكان واحد',
     subTitleDecription:
-        'تابع حركة أموالك اليومية من شاشة واحدة واضحة وسهلة الاستخدام، مع تجربة مصممة لتوفير الوقت وتقليل الأخطاء.',
+        'استعرض آلاف المنتجات من مختلف المتاجر والفئات، وابحث عن كل ما تحتاجه بسرعة وسهولة.',
   ),
   OnBoardingData(
     image: 'assets/images/on_boarding_2.png',
-    titleDecription: 'إدارة مبيعات أسرع',
+    titleDecription: '🔥 أفضل العروض بين يديك',
     subTitleDecription:
-        'أضف عمليات البيع، راجع تفاصيلها، واحتفظ بسجل مرتب يساعدك على فهم أداء نشاطك بدون تعقيد.',
+        'احصل على أحدث الخصومات والعروض الحصرية، واستمتع بتجربة تسوق توفر عليك الوقت والمال.',
   ),
   OnBoardingData(
     image: 'assets/images/on_boarding_3.png',
-    titleDecription: 'قرارات أوضح كل يوم',
+    titleDecription: '🔒 تسوق بثقة وأمان',
     subTitleDecription:
-        'اعرف أين تذهب الإيرادات والمصروفات، واستفد من عرض منظم يمنحك صورة دقيقة عن حساباتك.',
+        'استمتع بوسائل دفع آمنة وتتبع مباشر لحالة طلباتك حتى وصولها إلى باب منزلك.',
+  ),
+  OnBoardingData(
+    image: 'assets/images/on_boarding_4.png',
+    titleDecription: '🚚 اطلب الآن واستلم بسرعة',
+    subTitleDecription:
+        'اختر منتجاتك المفضلة، أضفها إلى السلة، وأكمل طلبك في خطوات بسيطة مع خدمة توصيل موثوقة.',
   ),
 ];

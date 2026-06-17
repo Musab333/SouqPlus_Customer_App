@@ -76,17 +76,17 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'مبيعاتي',
+                              'سوق بلس - Souq Plus',
                               style: TextStyle(
-                                color: const Color(0xFF111827),
+                                color: ColorsManager.blackColor,
                                 fontSize: 18.sp,
                                 fontWeight: FontWeight.w800,
                               ),
                             ),
                             Text(
-                              'إدارة مالية أبسط',
+                              'تطبيق التسوق الموثوق',
                               style: TextStyle(
-                                color: const Color(0xFF64748B),
+                                color: ColorsManager.lightGrayColor,
                                 fontSize: 12.sp,
                                 fontWeight: FontWeight.w600,
                               ),
