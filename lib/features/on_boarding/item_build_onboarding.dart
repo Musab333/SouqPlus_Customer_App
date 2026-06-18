@@ -55,7 +55,7 @@ class BuildOnBoardingItem extends StatelessWidget {
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: const Color(0xFF111827),
-                fontSize: 26.sp,
+                fontSize: 24.sp,
                 fontWeight: FontWeight.w800,
                 height: 1.25,
               ),
@@ -66,7 +66,7 @@ class BuildOnBoardingItem extends StatelessWidget {
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: const Color(0xFF64748B),
-                fontSize: 15.sp,
+                fontSize: 14.sp,
                 fontWeight: FontWeight.w500,
                 height: 1.75,
               ),

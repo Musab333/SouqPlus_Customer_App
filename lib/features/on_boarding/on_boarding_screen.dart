@@ -49,23 +49,23 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                   Row(
                     children: [
                       Container(
-                        width: 46.w,
-                        height: 46.w,
+                        width: 45.w,
+                        height: 45.w,
                         decoration: BoxDecoration(
                           color: ColorsManager.mainColor,
                           borderRadius: BorderRadius.circular(14.r),
                           boxShadow: [
                             BoxShadow(
                               color: ColorsManager.mainColor.withValues(
-                                alpha: .18,
+                                alpha: .16.r,
                               ),
-                              blurRadius: 18,
+                              blurRadius: 18.r,
                               offset: const Offset(0, 10),
                             ),
                           ],
                         ),
                         child: Icon(
-                          Icons.account_balance_wallet_rounded,
+                          Icons.shopping_bag_rounded,
                           color: ColorsManager.whiteColor,
                           size: 24.sp,
                         ),
@@ -179,7 +179,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                                 Icon(
                                   isLast
                                       ? Icons.check_rounded
-                                      : Icons.arrow_back_rounded,
+                                      : Icons.arrow_forward_rounded,
                                   size: 22.sp,
                                 ),
                               ],
