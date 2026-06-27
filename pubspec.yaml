@@ -30,6 +30,14 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
 
+# Flutter icon package for generating app icons and launcher icons for Android and iOS.
+flutter_icons:   
+  android: true
+  ios: true
+  image_path: "assets/images/logo.png"
+  adaptive_icon_background: "#ffffff"
+  adaptive_icon_foreground: "assets/icons/logo_icon.png"
+
   flutter_lints: ^6.0.0
 
 flutter:
