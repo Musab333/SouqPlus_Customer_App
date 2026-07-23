@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:souqplus_customer_app/core/Cache/cache_helper.dart';
+import 'package:souqplus_customer_app/core/database/sqliteDB.dart';
 import 'package:souqplus_customer_app/souqplus_app.dart';
 
 // Entry point of the application
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   // Initialize Database
-  //await SQLiteDatabase().database;
+  await SQLiteDatabase().database;
   // Initialize Cache
   await CacheHelper.init();
   // Initialize date formatting for Arabic locale

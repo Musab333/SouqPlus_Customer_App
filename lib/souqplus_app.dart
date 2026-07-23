@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:souqplus_customer_app/core/themes/color_manager.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:souqplus_customer_app/features/authentication/login_screen.dart';
-import 'package:souqplus_customer_app/features/on_boarding/on_boarding_screen.dart';
+import 'package:souqplus_customer_app/core/routing/app_router.dart';
+import 'package:souqplus_customer_app/core/routing/routes_app.dart';
+import 'package:souqplus_customer_app/core/themes/app_theme.dart';
 
 class SouqPlusApp extends StatelessWidget {
   final bool onBoarding;
@@ -20,7 +20,6 @@ class SouqPlusApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         supportedLocales: const [
           Locale('ar', 'AE'), // العربية
-          //Locale('en', 'US'), // الإنجليزية
         ],
 
         localizationsDelegates: const [
@@ -33,13 +32,11 @@ class SouqPlusApp extends StatelessWidget {
         locale: const Locale('ar', 'AE'),
         builder: (context, widget) =>
             Directionality(textDirection: TextDirection.rtl, child: widget!),
-        theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(seedColor: ColorsManager.mainColor),
-          useMaterial3: true,
-          fontFamily: 'Cairo',
-        ),
-        home: onBoarding ? const LoginScreen() : const OnBoardingScreen(),
-        //home: OnBoardingScreen(),
+        theme: AppTheme.lightTheme(),
+        onGenerateRoute: AppRouter.onGenerateRoute,
+        initialRoute: onBoarding
+            ? NamedRoutesApp.mainScreen
+            : NamedRoutesApp.onBoardingScreen,
       ),
     );
   }

@@ -31,38 +31,23 @@ class SQLiteDatabase {
 
   // This method is called when the database is created for the first time
   _onCreate(Database db, int version) async {
-    // Create the table 1
+    // Cart items table for local cart persistence
     await db.execute('''
-      CREATE TABLE tableName1 (
+      CREATE TABLE cart_items (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
-        content TEXT NOT NULL,
-        isUserMessage INTEGER NOT NULL,
-        timestamp TEXT NOT NULL
+        product_id TEXT NOT NULL,
+        product_name TEXT NOT NULL,
+        product_image TEXT,
+        price REAL NOT NULL,
+        discount_price REAL,
+        quantity INTEGER NOT NULL DEFAULT 1,
+        store_id TEXT NOT NULL,
+        store_name TEXT NOT NULL,
+        created_at TEXT NOT NULL
       )
     ''');
-    // Create the table 2 if needed
-    await db.execute('''
-      CREATE TABLE tableName2 (
-        "id" INTEGER PRIMARY KEY AUTOINCREMENT,
-        "content" TEXT NOT NULL,
-        "isUserMessage" INTEGER NOT NULL,
-        "timestamp" TEXT NOT NULL
-      )
-    ''');
-    // Use the execute method to create another table if needed
-    // Alternatively, you can use a batch to execute multiple SQL statements together
-    Batch batch = db.batch();
-    batch.execute('''
-        CREATE TABLE tableName3 (
-          "id" INTEGER PRIMARY KEY AUTOINCREMENT,
-          "content" TEXT NOT NULL,
-          "isUserMessage" INTEGER NOT NULL,
-          "timestamp" TEXT NOT NULL
-        )
-      ''');
-    await batch.commit();
 
-    print("Database and messages table created successfully");
+    print("Database and cart_items table created successfully");
   }
 
   // Select data from the database using a raw SQL query
